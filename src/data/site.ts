@@ -25,6 +25,8 @@ export const siteConfig = {
     "https://www.google.com/maps/search/?api=1&query=5%20Abbotsfield%20Gate%20Ln%2C%20Scarborough%2C%20ON%20M1T%201N9",
   mapEmbedUrl:
     "https://www.google.com/maps?q=5%20Abbotsfield%20Gate%20Ln%2C%20Scarborough%2C%20ON%20M1T%201N9&output=embed",
+  reviewsUrl:
+    "https://www.google.com/maps/place/McAze+Renovation/@43.776922,-79.3144104,17z/data=!4m8!3m7!1s0x882b2d12551a10c1:0xcf32f0507882156e!8m2!3d43.776922!4d-79.3144104!9m1!1b1!16s%2Fg%2F11nhh64g15",
   hours: [
     "Monday to Friday: 8:00 AM - 6:00 PM",
     "Saturday: 9:00 AM - 3:00 PM",
