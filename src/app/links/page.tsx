@@ -110,7 +110,7 @@ export default function LinksPage() {
               </span>
               <span className="min-w-0 flex-1 text-left">
                 <span className="block text-base font-semibold">Chat on WhatsApp</span>
-                <span className="block text-sm text-[#5d5a55]">{siteConfig.whatsapp}</span>
+                <span className="block text-sm text-[#5d5a55]">Tap to start a chat</span>
               </span>
               <ArrowIcon />
             </a>
