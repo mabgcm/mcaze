@@ -39,11 +39,6 @@ export function Footer() {
             <div>
               <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-white/45">Contact</h3>
               <div className="mt-2 space-y-2">
-                <p>
-                  <a href={`tel:${siteConfig.phone.replace(/[^+\d]/g, "")}`} className="transition hover:text-[#F59D28]">
-                    {siteConfig.phone}
-                  </a>
-                </p>
                 {siteConfig.emails.map((email) => (
                   <p key={email}>
                     <a href={`mailto:${email}`} className="transition hover:text-[#F59D28]">

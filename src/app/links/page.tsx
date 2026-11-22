@@ -149,7 +149,7 @@ export default function LinksPage() {
 
         <p className="mt-10 text-center text-sm leading-6 text-[#5d5a55]">
           {siteConfig.address.street}, {siteConfig.address.city}, {siteConfig.address.region}{" "}
-          {siteConfig.address.postalCode} · {siteConfig.phone}
+          {siteConfig.address.postalCode}
         </p>
       </Container>
     </Section>

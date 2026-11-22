@@ -4,6 +4,7 @@ import { track } from "@vercel/analytics/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { siteConfig } from "@/data/site";
 
 const campaign = {
   id: "price-match-20",
@@ -176,11 +177,13 @@ export function CampaignPopup() {
           </Link>
 
           <a
-            href="tel:+16476733343"
-            onClick={() => trackCampaignEvent("campaign_popup_phone_click", openTrigger)}
+            href={`https://wa.me/${siteConfig.whatsapp.replace(/\D/g, "")}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackCampaignEvent("campaign_popup_whatsapp_click", openTrigger)}
             className="mt-3 inline-flex min-h-11 items-center justify-center rounded-full border border-white/25 px-5 py-3 text-sm font-semibold text-white transition hover:border-[#F59D28] hover:text-[#F59D28] focus:outline-none focus:ring-2 focus:ring-[#F59D28]"
           >
-            Call +1 (647) 673-3343
+            Chat on WhatsApp
           </a>
 
           <p className="mt-5 text-xs leading-5 text-white/55">

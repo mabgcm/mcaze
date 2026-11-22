@@ -24,7 +24,7 @@ export function ContactForm({ status }: ContactFormProps) {
       ) : null}
       {status === "error" ? (
         <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-800">
-          We could not send your request. Please try again or contact us directly by phone or email.
+          We could not send your request. Please try again or contact us directly by email or WhatsApp.
         </p>
       ) : null}
       {status === "config-error" ? (
