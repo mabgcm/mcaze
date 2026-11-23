@@ -47,6 +47,7 @@ export function organizationSchema() {
     name: siteConfig.legalName,
     url: siteConfig.url,
     email: siteConfig.email,
+    telephone: siteConfig.phone,
     logo: {
       "@type": "ImageObject",
       "@id": `${siteConfig.url}/#logo`,
@@ -56,6 +57,7 @@ export function organizationSchema() {
     sameAs: Object.values(siteConfig.social),
     contactPoint: {
       "@type": "ContactPoint",
+      telephone: siteConfig.phone,
       email: siteConfig.email,
       contactType: "customer service",
       areaServed: "CA",
@@ -95,6 +97,7 @@ export function localBusinessSchema() {
       "@id": `${siteConfig.url}/#logo`,
     },
     url: siteConfig.url,
+    telephone: siteConfig.phone,
     email: siteConfig.email,
     priceRange: "$$",
     branchOf: {

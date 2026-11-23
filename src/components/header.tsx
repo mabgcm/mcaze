@@ -50,6 +50,9 @@ export function Header() {
         <div className="hidden border-b border-[#eee9e1] bg-[#171714] text-white sm:block">
           <div className="mx-auto flex max-w-7xl items-center justify-between px-8 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/75">
             <span>Renovation & construction across the GTA</span>
+            <a href={`tel:${siteConfig.phone.replace(/[^+\d]/g, "")}`} className="transition hover:text-[#F59D28]">
+              {siteConfig.phone}
+            </a>
           </div>
         </div>
 
@@ -149,6 +152,9 @@ export function Header() {
               Get Free Estimate
             </Button>
             <div className="mt-4 flex items-center justify-between gap-4 sm:mt-0">
+              <a href={`tel:${siteConfig.phone.replace(/[^+\d]/g, "")}`} className="text-sm font-semibold text-[#171714] transition hover:text-[#a95e08]">
+                {siteConfig.phone}
+              </a>
               <a href={`mailto:${siteConfig.email}`} className="text-sm text-[#6b655c] transition hover:text-[#a95e08]">
                 {siteConfig.email}
               </a>

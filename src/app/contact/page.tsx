@@ -38,6 +38,14 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
               <h2 className="text-xl font-semibold text-[#161616]">Business information</h2>
               <div className="mt-5 grid gap-5 leading-7 text-[#5d5a55]">
                 <div>
+                  <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-[#b86f12]">Phone</h3>
+                  <p className="mt-1">
+                    <a href={`tel:${siteConfig.phone.replace(/[^+\d]/g, "")}`} className="transition hover:text-[#F59D28]">
+                      {siteConfig.phone}
+                    </a>
+                  </p>
+                </div>
+                <div>
                   <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-[#b86f12]">Email</h3>
                   <div className="mt-1 space-y-1">
                     {siteConfig.emails.map((email) => (

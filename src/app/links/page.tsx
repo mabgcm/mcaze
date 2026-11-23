@@ -110,7 +110,7 @@ export default function LinksPage() {
               </span>
               <span className="min-w-0 flex-1 text-left">
                 <span className="block text-base font-semibold">Chat on WhatsApp</span>
-                <span className="block text-sm text-[#5d5a55]">Tap to start a chat</span>
+                <span className="block text-sm text-[#5d5a55]">{siteConfig.whatsapp}</span>
               </span>
               <ArrowIcon />
             </a>
@@ -149,7 +149,7 @@ export default function LinksPage() {
 
         <p className="mt-10 text-center text-sm leading-6 text-[#5d5a55]">
           {siteConfig.address.street}, {siteConfig.address.city}, {siteConfig.address.region}{" "}
-          {siteConfig.address.postalCode}
+          {siteConfig.address.postalCode} · {siteConfig.phone}
         </p>
       </Container>
     </Section>
