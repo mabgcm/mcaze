@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { authors, blogCategories, blogPosts } from "@/data/blog";
+import { blogPosts } from "@/data/blog";
 import { cities } from "@/data/locations";
 import { projects } from "@/data/projects";
 import { services } from "@/data/services";
@@ -26,8 +26,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...projects.map((project) => `/portfolio/${project.slug}`),
     ...cities.map((city) => `/service-areas/${city.slug}`),
     ...blogPosts.map((post) => `/blog/${post.slug}`),
-    ...blogCategories.map((category) => `/blog/category/${category.slug}`),
-    ...authors.map((author) => `/blog/author/${author.slug}`),
   ];
 
   return routes.map((route) => ({

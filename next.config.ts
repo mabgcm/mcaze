@@ -20,6 +20,21 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/portfolio/richmond-hill-basement-suite",
+        destination: "/services/basement-renovation",
+        permanent: true,
+      },
+      {
+        source: "/portfolio/markham-bathroom-update",
+        destination: "/services/bathroom-renovation",
+        permanent: true,
+      },
+      {
+        source: "/portfolio/vaughan-main-floor-renovation",
+        destination: "/services/full-home-renovation",
+        permanent: true,
+      },
+      {
         source: "/:path*",
         has: [{ type: "host", value: "www.mcaze.ca" }],
         destination: "https://mcaze.ca/:path*",
