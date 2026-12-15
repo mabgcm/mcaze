@@ -38,6 +38,142 @@ export type BlogPostContent = {
 };
 
 export const blogPostContent: Record<string, BlogPostContent> = {
+  "choosing-a-renovation-contractor-online-gta": {
+    eyebrow: "Homeowner Guide",
+    heroImageAlt: "McAze Renovation team reviewing a home renovation project in the GTA",
+    secondaryCta: { label: "Full-Home Renovation Service", href: "/services/full-home-renovation" },
+    publishedLabel: "December 15, 2026",
+    disclaimer:
+      "This guide is general information for homeowners, not a contract or a quote. Always confirm scope, price and timelines in writing before any work begins.",
+    shortAnswer: [
+      { text: "Choose a renovation contractor online the same way you would in person: " },
+      { text: "verify the work, the reviews and the business behind the website", bold: true },
+      {
+        text: ". Look for a real portfolio with project stories, read reviews for patterns instead of star counts, and check whether the website answers cost, process and timeline questions openly. That is the standard McAze Renovation built its own online presence to meet.",
+      },
+    ],
+    sections: [
+      {
+        id: "start-with-the-work",
+        eyebrow: "First impressions",
+        title: "Start with the work, not the ad",
+        paragraphs: [
+          "Most GTA homeowners meet their renovation contractor online long before anyone visits the house. The first click usually comes from a search, a map listing or an ad — and ads are the easiest part of a contractor's presence to fake. A polished ad only proves a marketing budget. It says nothing about how a crew treats your home, your neighbours or your deposit.",
+          "So start with the work itself. Before you read a single promise, look for evidence: finished projects, the services the company actually performs, and the areas it really serves. A contractor who does basements, bathrooms and full-home renovations across Toronto and the GTA should be able to show that work, not just say it.",
+        ],
+      },
+      {
+        id: "portfolio-investigator",
+        eyebrow: "Portfolio",
+        title: "Check the portfolio like an investigator",
+        paragraphs: [
+          "A trustworthy portfolio reads like a case file, not a stock-photo gallery. Each project should tell you where it happened, what the scope was, how long it took and what problems came up along the way. Real renovations always have a story — a hidden leak, a wall that was not where the drawings said, a family that stayed in the house during the work.",
+          "When you review a contractor's portfolio, look for these signs that the work is real:",
+        ],
+        bullets: [
+          "Named neighbourhoods and project types, not generic captions",
+          "Scope and duration details — what was done and how long it took",
+          "Before-and-after photos of the same space",
+          "At least one project similar to yours in size and budget",
+          "Honest mentions of challenges and how they were handled",
+        ],
+      },
+      {
+        id: "reviews-patterns",
+        eyebrow: "Reviews",
+        title: "Read reviews for patterns, not stars",
+        paragraphs: [
+          "A 5.0 rating from six reviews tells you less than a 4.8 from eighty. Read the words, not just the stars, and look for patterns across many customers: Did the crew communicate clearly? Did they protect the home and clean up? When something went wrong — and in renovation, something always does — how did the company respond?",
+          "Pay special attention to reviews that describe living in the home during the renovation, sticking to a written scope, and finishing close to the promised timeline. Those details predict your experience far better than a perfect score.",
+        ],
+      },
+      {
+        id: "website-hard-questions",
+        eyebrow: "The website test",
+        title: "A serious contractor's website answers hard questions",
+        paragraphs: [
+          "A contractor's website should work like a good first meeting. It should explain the process from consultation to walkthrough, publish realistic cost guides for common projects, list service areas honestly, and answer frequent questions without forcing you to call for every answer.",
+          "If everything on the site is hidden behind \"call us for pricing\" and the project pages are thin, that is information too. Companies that are transparent online tend to be transparent in the contract — written scopes, itemized quotes and clear timelines are the same habit in a different form.",
+        ],
+      },
+      {
+        id: "mcaze-online-presence",
+        eyebrow: "Our own homework",
+        title: "Why McAze rebuilt its own online presence",
+        paragraphs: [
+          "We hold ourselves to the same checklist. McAze's work was always documented on job sites, but our website did not show it properly: service pages were thin, older project pages confused search engines, and homeowners could not easily find our cost guides. Good work that nobody can verify online might as well not exist.",
+          "So we rebuilt our online presence with Rav Link, a Barrie-based digital marketing agency that specializes in marketing for contractors and home-service businesses. Together we expanded our service and service-area pages, published detailed renovation cost guides, cleaned up our Search Console data — redirecting dead project URLs and fixing the sitemap — and made sure every real project page can actually be found on Google.",
+          "The point was not prettier marketing. It was verifiability: any homeowner should be able to check our work, our process and our pricing guidance in five minutes, before ever picking up the phone.",
+        ],
+        link: { href: "https://ravlink.ca/services/contractor-marketing", label: "See how Rav Link markets contractors" },
+      },
+      {
+        id: "questions-before-you-sign",
+        eyebrow: "Before you sign",
+        title: "Questions to ask before you sign",
+        paragraphs: [
+          "Once a contractor passes the online check, the first conversation should confirm what the website promised. Ask these questions — and expect written answers:",
+        ],
+        bullets: [
+          "Will I get an itemized written scope and quote before work starts?",
+          "Who will be in my home each day, and who is my single point of contact?",
+          "How are changes and surprises handled — in writing, before extra work begins?",
+          "What does the payment schedule look like, and what triggers each payment?",
+          "Can I speak with a recent customer whose project was similar to mine?",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How can I verify a renovation contractor in Ontario?",
+        answer:
+          "Check that the business is real and reachable: a physical service area, consistent contact details, liability insurance and WSIB coverage, and a written contract before work begins. Then verify the evidence — a portfolio with real project stories, reviews across more than one platform, and a website that publishes its process and pricing guidance openly.",
+      },
+      {
+        question: "How many quotes should I get for a renovation?",
+        answer:
+          "Two or three written quotes are enough for most projects, as long as each one is based on the same scope. Compare them line by line: the cheapest quote is often the one that left the most out. A quote that is far below the others usually means missing scope, not a better deal.",
+      },
+      {
+        question: "Does a contractor's website really tell me anything about their work?",
+        answer:
+          "Yes — indirectly. A contractor who publishes real projects, honest cost ranges and a clear process online is showing you how they communicate and document work. That same discipline is what you want in a contract, a schedule and a deficiency list at the end of the job.",
+      },
+      {
+        question: "What areas does McAze Renovation serve?",
+        answer:
+          "McAze Renovation serves Toronto and the wider GTA, including Vaughan, Markham, Richmond Hill, Mississauga, North York, Aurora, Concord and Newmarket. Our service-area pages list exactly where we work and the services available in each area.",
+      },
+    ],
+    sidebarCta: {
+      title: "Planning a renovation?",
+      copy: "Tell us about your project and get a written, itemized quote — no obligation.",
+    },
+    closingSegments: [
+      {
+        text: "Choosing a contractor online is really about evidence: real projects, honest reviews and clear answers. That is the standard we built our own site to meet, with digital marketing help from ",
+      },
+      { link: { label: "Rav Link's free Growth Check", href: "https://ravlink.ca/growth-check" } },
+      {
+        text: " — the same check any local business can use to see what its online presence is missing. If you are planning a renovation in the GTA, start with our portfolio and cost guides, then hold us to the same checklist.",
+      },
+    ],
+    faqTitle: "Frequently asked questions",
+    editorialNote:
+      "Written by the McAze Team from real project experience across Toronto and the GTA. Prices and timelines vary by scope; this guide explains how to evaluate any contractor — including us.",
+    internalLinksTitle: "Plan your project",
+    internalLinks: [
+      { label: "Basement Renovation", href: "/services/basement-renovation" },
+      { label: "Bathroom Renovation", href: "/services/bathroom-renovation" },
+      { label: "Full-Home Renovation", href: "/services/full-home-renovation" },
+      { label: "Our Portfolio", href: "/portfolio" },
+      { label: "Renovation FAQs", href: "/faq" },
+    ],
+    cta: {
+      title: "Ready to talk about your renovation?",
+      copy: "Book a consultation and get a clear, written scope and quote for your project.",
+    },
+  },
   "bathroom-renovation-cost-vaughan-2027": {
     eyebrow: "2027 Vaughan Cost Guide",
     heroImageAlt: "Modern bathroom renovation in Vaughan",

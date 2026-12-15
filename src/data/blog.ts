@@ -2,6 +2,27 @@ import type { BlogPost } from "@/lib/types";
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "choosing-a-renovation-contractor-online-gta",
+    title: "How to Choose a Renovation Contractor Online: What GTA Homeowners Should Check Before the First Quote",
+    excerpt:
+      "Most homeowners meet their contractor online long before the first site visit. Here is how to check a renovator's portfolio, reviews and website the way McAze's own customers do — and what we changed about our own online presence with Rav Link.",
+    category: "Renovation Planning",
+    author: "McAze Team",
+    publishedAt: "2026-12-15",
+    updatedAt: "2026-12-15",
+    readingTime: "8 min read",
+    image: "/images/site/blog-renovation.webp",
+    headings: [
+      "Start with the work, not the ad",
+      "Check the portfolio like an investigator",
+      "Read reviews for patterns, not stars",
+      "A serious contractor's website answers hard questions",
+      "Why McAze rebuilt its own online presence",
+      "Questions to ask before you sign",
+      "Frequently asked questions",
+    ],
+  },
+  {
     slug: "hidden-water-leaks-repair-occupied-home",
     title: "Hidden Water Leaks Behind Tiles and Under Hardwood: How McAze Repaired an Occupied Home",
     excerpt:
