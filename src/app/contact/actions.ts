@@ -15,6 +15,15 @@ const fieldLimits = {
   message: 4000,
 } as const;
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const ontarioPostalPattern = /^[KLMNP]\d[ABCEGHJKLMNPRSTVWXYZ]\d[ABCEGHJKLMNPRSTVWXYZ]\d$/;
+
+function normalizePostalCode(value: string) {
+  return value.toUpperCase().replace(/[\s-]+/g, "");
+}
+
+function formatPostalCode(normalized: string) {
+  return `${normalized.slice(0, 3)} ${normalized.slice(3)}`;
+}
 const headerBreakPattern = /[\r\n]/;
 const htmlPattern = /<[^>]*>|(?:javascript|data):/i;
 const urlPattern = /(?:https?:\/\/|www\.)/gi;
@@ -185,9 +194,14 @@ export async function sendContactEmail(formData: FormData) {
     resume.size <= 4 * 1024 * 1024 &&
     acceptedResumeTypes.has(resume.type);
 
+  const postalCode = normalizePostalCode(String(formData.get("postalCode") ?? ""));
   const honeypot = formData.get("website");
   const startedAt = Number(formData.get("formStartedAt"));
   const elapsed = Date.now() - startedAt;
+
+  if (!isCareerForm && !ontarioPostalPattern.test(postalCode)) {
+    redirect(`${returnPath}?error=postal`);
+  }
 
   if (
     (typeof honeypot === "string" && honeypot.trim().length > 0) ||
@@ -229,6 +243,7 @@ export async function sendContactEmail(formData: FormData) {
     `Name: ${values.name}`,
     `Phone: ${values.phone}`,
     `Email: ${values.email}`,
+    ...(isCareerForm ? [] : [`Postal code: ${formatPostalCode(postalCode)}`]),
     `${isCareerForm ? "Area of interest" : "Project type"}: ${values.service}`,
     ...(careerDetails
       ? [
@@ -259,6 +274,7 @@ export async function sendContactEmail(formData: FormData) {
     <p><strong>Name:</strong> ${safeValues.name}</p>
     <p><strong>Phone:</strong> ${safeValues.phone}</p>
     <p><strong>Email:</strong> ${safeValues.email}</p>
+    ${isCareerForm ? "" : `<p><strong>Postal code:</strong> ${escapeHtml(formatPostalCode(postalCode))}</p>`}
     <p><strong>${isCareerForm ? "Area of interest" : "Project type"}:</strong> ${safeValues.service}</p>
     ${careerDetails ? `<p><strong>Location:</strong> ${escapeHtml(careerDetails.location)}</p>
     <p><strong>Experience:</strong> ${escapeHtml(careerDetails.experience)}</p>

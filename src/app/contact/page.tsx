@@ -20,7 +20,7 @@ type ContactPageProps = {
 
 export default async function ContactPage({ searchParams }: ContactPageProps) {
   const params = await searchParams;
-  const formStatus = params.sent === "1" ? "sent" : params.error === "config" ? "config-error" : params.error ? "error" : undefined;
+  const formStatus = params.sent === "1" ? "sent" : params.error === "postal" ? "postal-error" : params.error === "config" ? "config-error" : params.error ? "error" : undefined;
 
   return (
     <>

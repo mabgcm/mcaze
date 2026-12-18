@@ -3,7 +3,7 @@ import { SpamProtectionFields } from "@/components/spam-protection-fields";
 import { services } from "@/data/services";
 
 type ContactFormProps = {
-  status?: "sent" | "error" | "config-error";
+  status?: "sent" | "error" | "config-error" | "postal-error";
 };
 
 export function ContactForm({ status }: ContactFormProps) {
@@ -25,6 +25,11 @@ export function ContactForm({ status }: ContactFormProps) {
       {status === "error" ? (
         <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-800">
           We could not send your request. Please try again or contact us directly by phone or email.
+        </p>
+      ) : null}
+      {status === "postal-error" ? (
+        <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-800">
+          That postal code is not a valid Ontario postal code. Please check it and try again — for example, M1T 1N9. We serve Ontario homes.
         </p>
       ) : null}
       {status === "config-error" ? (
@@ -65,10 +70,17 @@ export function ContactForm({ status }: ContactFormProps) {
           <input name="phone" type="tel" required maxLength={30} autoComplete="tel" className="min-h-12 rounded-xl border border-[#dedbd5] px-4 text-base font-normal outline-none focus:border-[#F59D28]" />
         </label>
       </div>
-      <label className="grid gap-2 text-sm font-semibold text-[#161616]">
-        Email
-        <input name="email" type="email" required maxLength={254} autoComplete="email" className="min-h-12 rounded-xl border border-[#dedbd5] px-4 text-base font-normal outline-none focus:border-[#F59D28]" />
-      </label>
+      <div className="grid gap-5 sm:grid-cols-2">
+        <label className="grid gap-2 text-sm font-semibold text-[#161616]">
+          Email
+          <input name="email" type="email" required maxLength={254} autoComplete="email" className="min-h-12 rounded-xl border border-[#dedbd5] px-4 text-base font-normal outline-none focus:border-[#F59D28]" />
+        </label>
+        <label className="grid gap-2 text-sm font-semibold text-[#161616]">
+          Postal code
+          <input name="postalCode" required maxLength={7} autoComplete="postal-code" placeholder="e.g. M1T 1N9" pattern="[KLMNPklmnp][0-9][A-Za-z][ -]?[0-9][A-Za-z][0-9]" title="Enter a valid Ontario postal code (e.g. M1T 1N9)." className="min-h-12 rounded-xl border border-[#dedbd5] px-4 text-base font-normal outline-none focus:border-[#F59D28]" />
+          <span className="text-sm font-normal leading-6 text-[#6f6a62]">Ontario addresses only.</span>
+        </label>
+      </div>
       <label className="grid gap-2 text-sm font-semibold text-[#161616]">
         Project type
         <select name="service" required defaultValue="" className="min-h-12 rounded-xl border border-[#dedbd5] px-4 text-base font-normal outline-none focus:border-[#F59D28]">
