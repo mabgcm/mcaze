@@ -6,6 +6,19 @@ type ContactFormProps = {
   status?: "sent" | "error" | "config-error" | "postal-error";
 };
 
+const areaOptions = ["Kitchen", "Bathroom", "Basement", "Living room", "Bedroom", "Hallway & stairs", "Exterior", "Whole home"];
+const propertyTypeOptions = ["Detached house", "Semi-detached", "Townhouse", "Condo", "Commercial"];
+const projectSizeOptions = ["Under 200 sq ft", "200–500 sq ft", "500–1,000 sq ft", "Over 1,000 sq ft", "Not sure"];
+const workNeededOptions = ["Demolition & removal", "Plumbing", "Electrical", "Flooring", "Tiling", "Painting", "Drywall & framing", "Structural changes", "Finishing & trim"];
+const designOptions = ["Yes", "No", "Working on it"];
+const permitOptions = ["Yes", "No", "Not sure"];
+const startTimeOptions = ["As soon as possible", "Within 1 month", "In 1–3 months", "In 3–6 months", "Just getting estimates"];
+const budgetOptions = ["Under $10,000", "$10,000–$25,000", "$25,000–$50,000", "$50,000–$100,000", "Over $100,000", "Not sure yet"];
+
+const selectClass = "min-h-12 rounded-xl border border-[#dedbd5] px-4 text-base font-normal outline-none focus:border-[#F59D28]";
+const optionLabelClass = "flex items-center gap-2 rounded-xl border border-[#dedbd5] px-3 py-2.5 text-sm font-normal text-[#161616]";
+const questionClass = "text-sm font-semibold text-[#161616]";
+
 export function ContactForm({ status }: ContactFormProps) {
   const reassuranceItems = [
     "Written scope before construction",
@@ -19,7 +32,7 @@ export function ContactForm({ status }: ContactFormProps) {
       <SpamProtectionFields startedAt={Date.now().toString()} />
       {status === "sent" ? (
         <p className="rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm font-semibold text-green-800">
-          Thank you. Your estimate request has been sent and we will follow up soon.
+          Thank you! We received your request and we&apos;ll get back to you within one business day.
         </p>
       ) : null}
       {status === "error" ? (
@@ -83,8 +96,8 @@ export function ContactForm({ status }: ContactFormProps) {
       </div>
       <label className="grid gap-2 text-sm font-semibold text-[#161616]">
         Project type
-        <select name="service" required defaultValue="" className="min-h-12 rounded-xl border border-[#dedbd5] px-4 text-base font-normal outline-none focus:border-[#F59D28]">
-          <option value="">Select a project type</option>
+        <select name="service" defaultValue="" className={selectClass}>
+          <option value="">Select a project type (optional)</option>
           {[...services]
             .sort((a, b) => a.title.localeCompare(b.title, "en", { sensitivity: "base" }))
             .map((service) => (
@@ -93,11 +106,96 @@ export function ContactForm({ status }: ContactFormProps) {
           <option>Other</option>
         </select>
       </label>
-      <label className="grid gap-2 text-sm font-semibold text-[#161616]">
-        Tell us about the project
-        <span className="text-sm font-normal leading-6 text-[#6f6a62]">Location, rough timeline, and what you want to improve are enough to start.</span>
-        <textarea name="message" rows={6} required minLength={20} maxLength={4000} className="rounded-xl border border-[#dedbd5] px-4 py-3 text-base font-normal outline-none focus:border-[#F59D28]" />
-      </label>
+      <div className="grid gap-2 border-t border-[#eee9e1] pt-5">
+        <p className="text-base font-semibold text-[#161616]">About your project</p>
+        <p className="text-sm leading-6 text-[#6f6a62]">Optional — answer what you can. Every answer helps us prepare your estimate.</p>
+      </div>
+      <div className="grid gap-3">
+        <p className={questionClass}>Which areas are included?</p>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          {areaOptions.map((option) => (
+            <label key={option} className={optionLabelClass}>
+              <input type="checkbox" name="areas" value={option} className="h-4 w-4 shrink-0 accent-[#F59D28]" />
+              {option}
+            </label>
+          ))}
+        </div>
+      </div>
+      <div className="grid gap-5 sm:grid-cols-2">
+        <label className="grid gap-2 text-sm font-semibold text-[#161616]">
+          Property type
+          <select name="propertyType" defaultValue="" className={selectClass}>
+            <option value="">Select (optional)</option>
+            {propertyTypeOptions.map((option) => (
+              <option key={option}>{option}</option>
+            ))}
+          </select>
+        </label>
+        <label className="grid gap-2 text-sm font-semibold text-[#161616]">
+          Approximate project area
+          <select name="projectSize" defaultValue="" className={selectClass}>
+            <option value="">Select (optional)</option>
+            {projectSizeOptions.map((option) => (
+              <option key={option}>{option}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <div className="grid gap-3">
+        <p className={questionClass}>What work is needed?</p>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          {workNeededOptions.map((option) => (
+            <label key={option} className={optionLabelClass}>
+              <input type="checkbox" name="workNeeded" value={option} className="h-4 w-4 shrink-0 accent-[#F59D28]" />
+              {option}
+            </label>
+          ))}
+        </div>
+      </div>
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-3">
+          <p className={questionClass}>Do you have drawings or a design?</p>
+          <div className="flex flex-wrap gap-2">
+            {designOptions.map((option) => (
+              <label key={option} className={optionLabelClass}>
+                <input type="radio" name="hasDesign" value={option} className="h-4 w-4 shrink-0 accent-[#F59D28]" />
+                {option}
+              </label>
+            ))}
+          </div>
+        </div>
+        <div className="grid gap-3">
+          <p className={questionClass}>Do you need help with permits?</p>
+          <div className="flex flex-wrap gap-2">
+            {permitOptions.map((option) => (
+              <label key={option} className={optionLabelClass}>
+                <input type="radio" name="permitHelp" value={option} className="h-4 w-4 shrink-0 accent-[#F59D28]" />
+                {option}
+              </label>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="grid gap-5 sm:grid-cols-2">
+        <label className="grid gap-2 text-sm font-semibold text-[#161616]">
+          When would you like to start?
+          <select name="startTime" defaultValue="" className={selectClass}>
+            <option value="">Select (optional)</option>
+            {startTimeOptions.map((option) => (
+              <option key={option}>{option}</option>
+            ))}
+          </select>
+        </label>
+        <label className="grid gap-2 text-sm font-semibold text-[#161616]">
+          Your budget range
+          <select name="budgetRange" defaultValue="" className={selectClass}>
+            <option value="">Select (optional)</option>
+            {budgetOptions.map((option) => (
+              <option key={option}>{option}</option>
+            ))}
+          </select>
+        </label>
+      </div>
       <button className="min-h-12 rounded-full bg-[#F59D28] px-6 font-semibold text-[#161616] transition hover:bg-[#e78f18]" type="submit">
         Get Free Estimate
       </button>

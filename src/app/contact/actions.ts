@@ -24,6 +24,25 @@ function normalizePostalCode(value: string) {
 function formatPostalCode(normalized: string) {
   return `${normalized.slice(0, 3)} ${normalized.slice(3)}`;
 }
+
+const estimateOptions = {
+  areas: ["Kitchen", "Bathroom", "Basement", "Living room", "Bedroom", "Hallway & stairs", "Exterior", "Whole home"],
+  propertyType: ["Detached house", "Semi-detached", "Townhouse", "Condo", "Commercial"],
+  projectSize: ["Under 200 sq ft", "200–500 sq ft", "500–1,000 sq ft", "Over 1,000 sq ft", "Not sure"],
+  workNeeded: ["Demolition & removal", "Plumbing", "Electrical", "Flooring", "Tiling", "Painting", "Drywall & framing", "Structural changes", "Finishing & trim"],
+  hasDesign: ["Yes", "No", "Working on it"],
+  permitHelp: ["Yes", "No", "Not sure"],
+  startTime: ["As soon as possible", "Within 1 month", "In 1–3 months", "In 3–6 months", "Just getting estimates"],
+  budgetRange: ["Under $10,000", "$10,000–$25,000", "$25,000–$50,000", "$50,000–$100,000", "Over $100,000", "Not sure yet"],
+} as const;
+
+function pickAllowed(formData: FormData, key: string, allowed: readonly string[]) {
+  return formData.getAll(key).filter((value): value is string => typeof value === "string" && allowed.includes(value));
+}
+
+function pickAllowedSingle(formData: FormData, key: string, allowed: readonly string[]) {
+  return pickAllowed(formData, key, allowed)[0] ?? "";
+}
 const headerBreakPattern = /[\r\n]/;
 const htmlPattern = /<[^>]*>|(?:javascript|data):/i;
 const urlPattern = /(?:https?:\/\/|www\.)/gi;
@@ -82,20 +101,31 @@ function escapeHtml(value: string) {
     .replace(/'/g, "&#39;");
 }
 
-function isValidSubmission(values: Record<(typeof requiredFields)[number], string>) {
-  if (requiredFields.some((field) => values[field].length === 0 || values[field].length > fieldLimits[field])) {
-    return false;
-  }
-
+function isValidSubmission(values: Record<(typeof requiredFields)[number], string>, isCareerForm: boolean) {
   if (
-    values.message.length < 20 ||
+    values.name.length === 0 ||
+    values.name.length > fieldLimits.name ||
+    values.phone.length === 0 ||
+    values.phone.length > fieldLimits.phone ||
+    values.email.length === 0 ||
+    values.email.length > fieldLimits.email ||
+    values.service.length > fieldLimits.service ||
+    values.message.length > fieldLimits.message ||
     !emailPattern.test(values.email) ||
     headerBreakPattern.test(values.name) ||
     headerBreakPattern.test(values.email) ||
     headerBreakPattern.test(values.phone) ||
-    htmlPattern.test(values.name) ||
-    htmlPattern.test(values.message) ||
-    (values.message.match(urlPattern)?.length ?? 0) > 2
+    htmlPattern.test(values.name)
+  ) {
+    return false;
+  }
+
+  if (
+    isCareerForm &&
+    (values.service.length === 0 ||
+      values.message.length < 20 ||
+      htmlPattern.test(values.message) ||
+      (values.message.match(urlPattern)?.length ?? 0) > 2)
   ) {
     return false;
   }
@@ -181,6 +211,18 @@ export async function sendContactEmail(formData: FormData) {
         canTravel: formData.get("canTravel") === "Yes" ? "Yes" : "No",
       }
     : null;
+  const estimateDetails = !isCareerForm
+    ? {
+        areas: pickAllowed(formData, "areas", estimateOptions.areas),
+        propertyType: pickAllowedSingle(formData, "propertyType", estimateOptions.propertyType),
+        projectSize: pickAllowedSingle(formData, "projectSize", estimateOptions.projectSize),
+        workNeeded: pickAllowed(formData, "workNeeded", estimateOptions.workNeeded),
+        hasDesign: pickAllowedSingle(formData, "hasDesign", estimateOptions.hasDesign),
+        permitHelp: pickAllowedSingle(formData, "permitHelp", estimateOptions.permitHelp),
+        startTime: pickAllowedSingle(formData, "startTime", estimateOptions.startTime),
+        budgetRange: pickAllowedSingle(formData, "budgetRange", estimateOptions.budgetRange),
+      }
+    : null;
   const resume = formData.get("resume");
   const acceptedResumeTypes = new Set([
     "application/pdf",
@@ -208,7 +250,7 @@ export async function sendContactEmail(formData: FormData) {
     !Number.isFinite(startedAt) ||
     elapsed < minimumSubmissionTimeMs ||
     elapsed > maximumSubmissionTimeMs ||
-    !isValidSubmission(values) ||
+    !isValidSubmission(values, isCareerForm) ||
     (isCareerForm && (!careerDetails?.location || !careerDetails.experience || !careerDetails.availability || !careerDetails.preference || careerDetails.workAuthorization !== "Yes")) ||
     (resume instanceof File && resume.size > 0 && !validResume)
   ) {
@@ -237,6 +279,18 @@ export async function sendContactEmail(formData: FormData) {
   const from = process.env.SMTP_FROM ?? process.env.SMTP_USER;
   const requestLabel = isCareerForm ? "career inquiry" : "estimate request";
   const subject = `New ${requestLabel} from ${values.name.replace(headerBreakPattern, " ")}`;
+  const estimatePairs: [string, string][] = estimateDetails
+    ? [
+        ["Areas included", estimateDetails.areas.join(", ")],
+        ["Property type", estimateDetails.propertyType],
+        ["Approximate area", estimateDetails.projectSize],
+        ["Work needed", estimateDetails.workNeeded.join(", ")],
+        ["Drawings or design", estimateDetails.hasDesign],
+        ["Permit help", estimateDetails.permitHelp],
+        ["Planned start", estimateDetails.startTime],
+        ["Budget range", estimateDetails.budgetRange],
+      ].filter((pair): pair is [string, string] => pair[1].length > 0)
+    : [];
   const text = [
     `New ${requestLabel}`,
     "",
@@ -244,7 +298,7 @@ export async function sendContactEmail(formData: FormData) {
     `Phone: ${values.phone}`,
     `Email: ${values.email}`,
     ...(isCareerForm ? [] : [`Postal code: ${formatPostalCode(postalCode)}`]),
-    `${isCareerForm ? "Area of interest" : "Project type"}: ${values.service}`,
+    ...(isCareerForm ? [`Area of interest: ${values.service}`] : values.service ? [`Project type: ${values.service}`] : []),
     ...(careerDetails
       ? [
           `Location: ${careerDetails.location}`,
@@ -257,9 +311,8 @@ export async function sendContactEmail(formData: FormData) {
           `Can travel across the GTA: ${careerDetails.canTravel}`,
         ]
       : []),
-    "",
-    isCareerForm ? "Experience and introduction:" : "Project details:",
-    values.message,
+    ...estimatePairs.map(([label, value]) => `${label}: ${value}`),
+    ...(isCareerForm ? ["", "Experience and introduction:", values.message] : []),
   ].join("\n");
   const safeValues = {
     name: escapeHtml(values.name),
@@ -275,7 +328,8 @@ export async function sendContactEmail(formData: FormData) {
     <p><strong>Phone:</strong> ${safeValues.phone}</p>
     <p><strong>Email:</strong> ${safeValues.email}</p>
     ${isCareerForm ? "" : `<p><strong>Postal code:</strong> ${escapeHtml(formatPostalCode(postalCode))}</p>`}
-    <p><strong>${isCareerForm ? "Area of interest" : "Project type"}:</strong> ${safeValues.service}</p>
+    ${isCareerForm ? `<p><strong>Area of interest:</strong> ${safeValues.service}</p>` : values.service ? `<p><strong>Project type:</strong> ${safeValues.service}</p>` : ""}
+    ${estimatePairs.map(([label, value]) => `<p><strong>${escapeHtml(label)}:</strong> ${escapeHtml(value)}</p>`).join("")}
     ${careerDetails ? `<p><strong>Location:</strong> ${escapeHtml(careerDetails.location)}</p>
     <p><strong>Experience:</strong> ${escapeHtml(careerDetails.experience)}</p>
     <p><strong>Availability:</strong> ${escapeHtml(careerDetails.availability)}</p>
@@ -284,8 +338,8 @@ export async function sendContactEmail(formData: FormData) {
     <p><strong>Driver's licence / transportation:</strong> ${careerDetails.driversLicence}</p>
     <p><strong>Own tools / safety equipment:</strong> ${careerDetails.ownTools}</p>
     <p><strong>Can travel across the GTA:</strong> ${careerDetails.canTravel}</p>` : ""}
-    <p><strong>${isCareerForm ? "Experience and introduction" : "Project details"}:</strong></p>
-    <p>${safeValues.message.replace(/\n/g, "<br />")}</p>
+    ${isCareerForm ? `<p><strong>Experience and introduction:</strong></p>
+    <p>${safeValues.message.replace(/\n/g, "<br />")}</p>` : ""}
   `;
 
   try {
